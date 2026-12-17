@@ -24,12 +24,18 @@ extern "C" {
 
 /* ========================== EXPORTED MACROS =============================== */
 
+/** NIST FIPS 186-4 curve P-256 (constant \ref pka_Curve_t) */
+#define PKA_CURVE_NIST_P256                 ( *Pka_Get_CurveNistP256() )
+
+/** NIST FIPS 186-4 curve P-384 (constant \ref pka_Curve_t) */
+#define PKA_CURVE_NIST_P384                 ( *Pka_Get_CurveNistP384() )
+
 /* ========================== EXPORTED VARIABLES ============================ */
 
-extern const pka_Curve_t PKA_CURVE_NIST_P256; /**< NIST FIPS 186-4 curve P-256 */
-extern const pka_Curve_t PKA_CURVE_NIST_P384; /**< NIST FIPS 186-4 curve P-384 */
-
 /* ========================= EXPORTED FUNCTIONS ============================= */
+
+const pka_Curve_t * Pka_Get_CurveNistP256  ( void );
+const pka_Curve_t * Pka_Get_CurveNistP384  ( void );
 
 pka_ModuleVersion_t Pka_Get_ModuleVersion  ( void );
 
@@ -45,18 +51,18 @@ pka_RequestState_t  Pka_Get_Result         ( pka_Result_t * const result );
 
 /* ----------------------------- Modular arithmetic -------------------------- */
 
-pka_RequestState_t  Pka_Set_ModAdd         ( const pka_Data_t * const a,
-                                             const pka_Data_t * const b,
+pka_RequestState_t  Pka_Set_ModAdd         ( const pka_Data_t * const operandA,
+                                             const pka_Data_t * const operandB,
                                              const pka_Data_t * const modulus,
                                              pka_DataCnt_t operandSize,
                                              pka_Data_t * const result );
-pka_RequestState_t  Pka_Set_ModSub         ( const pka_Data_t * const a,
-                                             const pka_Data_t * const b,
+pka_RequestState_t  Pka_Set_ModSub         ( const pka_Data_t * const operandA,
+                                             const pka_Data_t * const operandB,
                                              const pka_Data_t * const modulus,
                                              pka_DataCnt_t operandSize,
                                              pka_Data_t * const result );
-pka_RequestState_t  Pka_Set_ModMul         ( const pka_Data_t * const a,
-                                             const pka_Data_t * const b,
+pka_RequestState_t  Pka_Set_ModMul         ( const pka_Data_t * const operandA,
+                                             const pka_Data_t * const operandB,
                                              const pka_Data_t * const modulus,
                                              pka_DataCnt_t operandSize,
                                              pka_Data_t * const result );
@@ -66,11 +72,11 @@ pka_RequestState_t  Pka_Set_ModExp         ( const pka_Data_t * const base,
                                              pka_DataCnt_t operandSize,
                                              pka_FunctionState_t secretExponent,
                                              pka_Data_t * const result );
-pka_RequestState_t  Pka_Set_ModInv         ( const pka_Data_t * const a,
+pka_RequestState_t  Pka_Set_ModInv         ( const pka_Data_t * const operandA,
                                              const pka_Data_t * const modulus,
                                              pka_DataCnt_t operandSize,
                                              pka_Data_t * const result );
-pka_RequestState_t  Pka_Set_ModReduce      ( const pka_Data_t * const a,
+pka_RequestState_t  Pka_Set_ModReduce      ( const pka_Data_t * const operandA,
                                              pka_DataCnt_t aSize,
                                              const pka_Data_t * const modulus,
                                              pka_DataCnt_t operandSize,
@@ -79,8 +85,8 @@ pka_RequestState_t  Pka_Set_ModReduce      ( const pka_Data_t * const a,
 /* -------------------------------- Arithmetic -------------------------------- */
 
 pka_RequestState_t  Pka_Set_Arithmetic     ( pka_Arithmetic_t operation,
-                                             const pka_Data_t * const a,
-                                             const pka_Data_t * const b,
+                                             const pka_Data_t * const operandA,
+                                             const pka_Data_t * const operandB,
                                              pka_DataCnt_t operandSize,
                                              pka_Data_t * const result );
 
