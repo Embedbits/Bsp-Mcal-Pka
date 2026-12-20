@@ -224,7 +224,7 @@ void Ut_Pka_Task_NoPendingOperation_ReturnsImmediately( void )
  *
  * \par Expected results
  * - PKA_REQUEST_OK, POLL transfer mode, no callbacks.
- * - NULL pointer: PKA_REQUEST_ERROR.
+ * - PKA_NULL_PTR pointer: PKA_REQUEST_ERROR.
  */
 void Ut_Pka_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -237,7 +237,7 @@ void Ut_Pka_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_NULL( config.CompleteCallback );
     TEST_ASSERT_NULL( config.ErrorCallback );
 
-    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_DefaultConfig( PKA_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without PKA" );
 #endif
@@ -302,7 +302,7 @@ void Ut_Pka_Init_IsrMode_ConfiguresNvic( void )
 
 
 /**
- * \brief   Pka_Init() with a NULL configuration is rejected and rolled back (Deinit) like
+ * \brief   Pka_Init() with a PKA_NULL_PTR configuration is rejected and rolled back (Deinit) like
  *          every other Init failure (RM 2.7: Init verifies itself, deinitializes on failure).
  *
  * \par Expected results
@@ -315,7 +315,7 @@ void Ut_Pka_Init_NullConfig_ReturnsErrorWithoutAccess( void )
     Nvic_Set_PeriphIrq_Inactive_ExpectAndReturn( NVIC_PERIPH_IRQ_PKA, NVIC_REQUEST_OK );
     Rcc_Set_PeriphInactive_ExpectAndReturn( RCC_PERIPH_PKA, RCC_REQUEST_OK );
 
-    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Init( NULL ) );
+    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Init( PKA_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without PKA" );
 #endif
@@ -451,11 +451,11 @@ void Ut_Pka_Get_Capability_LimitedModeLines_OnlyVerify( void )
 
 
 /**
- * \brief   Pka_Get_Capability() accepts a valid operation and rejects an invalid operation / NULL pointer.
+ * \brief   Pka_Get_Capability() accepts a valid operation and rejects an invalid operation / PKA_NULL_PTR pointer.
  *
  * \par Expected results
  * - PKA_REQUEST_OK and PKA_FUNCTION_ACTIVE for PKA_OPERATION_ECDSA_VERIFY.
- * - PKA_REQUEST_ERROR for PKA_OPERATION_UNUSED and for a NULL output pointer.
+ * - PKA_REQUEST_ERROR for PKA_OPERATION_UNUSED and for a PKA_NULL_PTR output pointer.
  */
 void Ut_Pka_Get_Capability_ValidAndInvalidOperation( void )
 {
@@ -466,7 +466,7 @@ void Ut_Pka_Get_Capability_ValidAndInvalidOperation( void )
     TEST_ASSERT_EQUAL( PKA_FUNCTION_ACTIVE, supported );
 
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_Capability( PKA_OPERATION_UNUSED, &supported ) );
-    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_Capability( PKA_OPERATION_ECDSA_VERIFY, NULL ) );
+    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_Capability( PKA_OPERATION_ECDSA_VERIFY, PKA_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without PKA" );
 #endif
@@ -478,7 +478,7 @@ void Ut_Pka_Get_Capability_ValidAndInvalidOperation( void )
  *
  * \par Expected results
  * - 4160 bits for PKA_OPERAND_TYPE_RSA, 640 bits for PKA_OPERAND_TYPE_ECC.
- * - PKA_REQUEST_ERROR for PKA_OPERAND_TYPE_UNUSED and for a NULL output pointer.
+ * - PKA_REQUEST_ERROR for PKA_OPERAND_TYPE_UNUSED and for a PKA_NULL_PTR output pointer.
  */
 void Ut_Pka_Get_MaxOperandBits_RsaAndEcc( void )
 {
@@ -492,7 +492,7 @@ void Ut_Pka_Get_MaxOperandBits_RsaAndEcc( void )
     TEST_ASSERT_EQUAL_UINT16( PKA_MAX_ECC_OPERAND_BITS, maxBits );
 
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_MaxOperandBits( PKA_OPERAND_TYPE_UNUSED, &maxBits ) );
-    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_MaxOperandBits( PKA_OPERAND_TYPE_RSA, NULL ) );
+    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_MaxOperandBits( PKA_OPERAND_TYPE_RSA, PKA_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without PKA" );
 #endif
@@ -500,7 +500,7 @@ void Ut_Pka_Get_MaxOperandBits_RsaAndEcc( void )
 
 
 /**
- * \brief   Pka_Get_Result() fails before Pka_Init() and with a NULL pointer.
+ * \brief   Pka_Get_Result() fails before Pka_Init() and with a PKA_NULL_PTR pointer.
  *
  * \par Expected results
  * - PKA_REQUEST_ERROR for both calls, nothing is written.
@@ -514,7 +514,7 @@ void Ut_Pka_Get_Result_NotInitialized_ReturnsError( void )
     TEST_ASSERT_EQUAL( PKA_RESULT_OK, result );
 
     UtPka_Init_Poll();
-    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_Result( NULL ) );
+    TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Get_Result( PKA_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without PKA" );
 #endif
@@ -523,11 +523,11 @@ void Ut_Pka_Get_Result_NotInitialized_ReturnsError( void )
 /* =========================== MODULAR ADDITION ================================ */
 
 /**
- * \brief   Pka_Set_ModAdd() rejects NULL pointers and an operand size over the device limit
+ * \brief   Pka_Set_ModAdd() rejects PKA_NULL_PTR pointers and an operand size over the device limit
  *          without touching the hardware.
  *
  * \par Expected results
- * - PKA_REQUEST_ERROR for every NULL operand, for operandSize 0 and for an operand size
+ * - PKA_REQUEST_ERROR for every PKA_NULL_PTR operand, for operandSize 0 and for an operand size
  *   whose bit length is over PKA_MAX_RSA_OPERAND_BITS.
  * - PKA_CR.MODE stays at the mode written by Pka_Init() (no operation was started).
  */
@@ -543,13 +543,13 @@ void Ut_Pka_Set_ModAdd_InvalidParameters_ReturnsErrorWithoutAccess( void )
     UtPka_Init_Poll();
 
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR,
-                       Pka_Set_ModAdd( NULL, b, modulus, UT_PKA_OPERAND_SIZE, result ) );
+                       Pka_Set_ModAdd( PKA_NULL_PTR, b, modulus, UT_PKA_OPERAND_SIZE, result ) );
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR,
-                       Pka_Set_ModAdd( a, NULL, modulus, UT_PKA_OPERAND_SIZE, result ) );
+                       Pka_Set_ModAdd( a, PKA_NULL_PTR, modulus, UT_PKA_OPERAND_SIZE, result ) );
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR,
-                       Pka_Set_ModAdd( a, b, NULL, UT_PKA_OPERAND_SIZE, result ) );
+                       Pka_Set_ModAdd( a, b, PKA_NULL_PTR, UT_PKA_OPERAND_SIZE, result ) );
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR,
-                       Pka_Set_ModAdd( a, b, modulus, UT_PKA_OPERAND_SIZE, NULL ) );
+                       Pka_Set_ModAdd( a, b, modulus, UT_PKA_OPERAND_SIZE, PKA_NULL_PTR ) );
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR, Pka_Set_ModAdd( a, b, modulus, 0u, result ) );
     TEST_ASSERT_EQUAL( PKA_REQUEST_ERROR,
                        Pka_Set_ModAdd( a, b, modulus, oversizeBytes, result ) );
@@ -936,7 +936,7 @@ void Ut_Pka_IrqPriority_DelegatesToNvic( void )
     Nvic_Set_PeriphIrq_Prio_ExpectAndReturn( NVIC_PERIPH_IRQ_PKA, (nvic_IrqPrio_t)UT_PKA_IRQ_PRIO, NVIC_REQUEST_OK );
     TEST_ASSERT_EQUAL( PKA_REQUEST_OK, Pka_Set_IrqPriority( (pka_IrqPrio_t)UT_PKA_IRQ_PRIO ) );
 
-    Nvic_Get_PeriphIrq_Prio_ExpectAndReturn( NVIC_PERIPH_IRQ_PKA, NULL, NVIC_REQUEST_OK );
+    Nvic_Get_PeriphIrq_Prio_ExpectAndReturn( NVIC_PERIPH_IRQ_PKA, PKA_NULL_PTR, NVIC_REQUEST_OK );
     Nvic_Get_PeriphIrq_Prio_IgnoreArg_irqPrio();
     Nvic_Get_PeriphIrq_Prio_ReturnThruPtr_irqPrio( &nvicPrio );
     TEST_ASSERT_EQUAL( PKA_REQUEST_OK, Pka_Get_IrqPriority( &priority ) );

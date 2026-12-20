@@ -571,10 +571,10 @@ pka_RequestState_t Pka_Get_IrqPriority( pka_IrqPrio_t * const irqPriority )
 /* ----------------------------- Modular arithmetic -------------------------- */
 
 /**
- * \brief Modular addition: result = (a + b) mod modulus (RM, Table 369, MODE 0x0E).
+ * \brief Modular addition: result = (operandA + operandB) mod modulus (RM, Table 369, MODE 0x0E).
  */
-pka_RequestState_t Pka_Set_ModAdd( const pka_Data_t * const a,
-                                   const pka_Data_t * const b,
+pka_RequestState_t Pka_Set_ModAdd( const pka_Data_t * const operandA,
+                                   const pka_Data_t * const operandB,
                                    const pka_Data_t * const modulus,
                                    pka_DataCnt_t operandSize,
                                    pka_Data_t * const result )
@@ -586,8 +586,8 @@ pka_RequestState_t Pka_Set_ModAdd( const pka_Data_t * const a,
     const pka_RequestState_t   sizeState = Pka_Check_OperandSize( operandSize, (pka_Bits_t)PKA_MAX_RSA_OPERAND_BITS );
 
     if( ( PKA_REQUEST_OK == readyState ) &&
-        ( PKA_NULL_PTR   != a          ) &&
-        ( PKA_NULL_PTR   != b          ) &&
+        ( PKA_NULL_PTR   != operandA   ) &&
+        ( PKA_NULL_PTR   != operandB   ) &&
         ( PKA_NULL_PTR   != modulus    ) &&
         ( PKA_NULL_PTR   != result     ) &&
         ( PKA_REQUEST_OK == sizeState  )    )
@@ -596,9 +596,9 @@ pka_RequestState_t Pka_Set_ModAdd( const pka_Data_t * const a,
 
         pka_Runtime.ModuleState = PKA_STATE_BUSY;
         (void)Pka_Reg_Write_Length ( PKA_RAM_OFF_OPERAND_LEN  , Pka_Calc_Bits( operandSize ) );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_A, a      , operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_B, b      , operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_MODULUS   , modulus, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_A, operandA, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_B, operandB, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_MODULUS   , modulus , operandSize, wordCount );
 
         {
             const pka_RegRunResult_t runResult = Pka_Reg_Run( PKA_MODE_MOD_ADD );
@@ -621,8 +621,8 @@ pka_RequestState_t Pka_Set_ModAdd( const pka_Data_t * const a,
         retState               = PKA_REQUEST_ERROR;
     }
 #else
-    (void)a;
-    (void)b;
+    (void)operandA;
+    (void)operandB;
     (void)modulus;
     (void)operandSize;
     (void)result;
@@ -633,10 +633,10 @@ pka_RequestState_t Pka_Set_ModAdd( const pka_Data_t * const a,
 
 
 /**
- * \brief Modular subtraction: result = (a - b) mod modulus (RM, Table 370, MODE 0x0F).
+ * \brief Modular subtraction: result = (operandA - operandB) mod modulus (RM, Table 370, MODE 0x0F).
  */
-pka_RequestState_t Pka_Set_ModSub( const pka_Data_t * const a,
-                                   const pka_Data_t * const b,
+pka_RequestState_t Pka_Set_ModSub( const pka_Data_t * const operandA,
+                                   const pka_Data_t * const operandB,
                                    const pka_Data_t * const modulus,
                                    pka_DataCnt_t operandSize,
                                    pka_Data_t * const result )
@@ -648,8 +648,8 @@ pka_RequestState_t Pka_Set_ModSub( const pka_Data_t * const a,
     const pka_RequestState_t   sizeState = Pka_Check_OperandSize( operandSize, (pka_Bits_t)PKA_MAX_RSA_OPERAND_BITS );
 
     if( ( PKA_REQUEST_OK == readyState ) &&
-        ( PKA_NULL_PTR   != a          ) &&
-        ( PKA_NULL_PTR   != b          ) &&
+        ( PKA_NULL_PTR   != operandA   ) &&
+        ( PKA_NULL_PTR   != operandB   ) &&
         ( PKA_NULL_PTR   != modulus    ) &&
         ( PKA_NULL_PTR   != result     ) &&
         ( PKA_REQUEST_OK == sizeState  )    )
@@ -658,9 +658,9 @@ pka_RequestState_t Pka_Set_ModSub( const pka_Data_t * const a,
 
         pka_Runtime.ModuleState = PKA_STATE_BUSY;
         (void)Pka_Reg_Write_Length ( PKA_RAM_OFF_OPERAND_LEN  , Pka_Calc_Bits( operandSize ) );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_A, a      , operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_B, b      , operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_MODULUS   , modulus, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_A, operandA, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_OPERAND_B, operandB, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODADD_MODULUS   , modulus , operandSize, wordCount );
 
         {
             const pka_RegRunResult_t runResult = Pka_Reg_Run( PKA_MODE_MOD_SUB );
@@ -683,8 +683,8 @@ pka_RequestState_t Pka_Set_ModSub( const pka_Data_t * const a,
         retState               = PKA_REQUEST_ERROR;
     }
 #else
-    (void)a;
-    (void)b;
+    (void)operandA;
+    (void)operandB;
     (void)modulus;
     (void)operandSize;
     (void)result;
@@ -695,13 +695,13 @@ pka_RequestState_t Pka_Set_ModSub( const pka_Data_t * const a,
 
 
 /**
- * \brief Modular multiplication: result = (a * b) mod modulus (RM, Table 371, MODE 0x10).
+ * \brief Modular multiplication: result = (operandA * operandB) mod modulus (RM, Table 371, MODE 0x10).
  *
  * Both operands are taken in the natural domain (Montgomery parameter computation
  * is not chained here), matching the simple use case 2 of section 40.4.5.
  */
-pka_RequestState_t Pka_Set_ModMul( const pka_Data_t * const a,
-                                   const pka_Data_t * const b,
+pka_RequestState_t Pka_Set_ModMul( const pka_Data_t * const operandA,
+                                   const pka_Data_t * const operandB,
                                    const pka_Data_t * const modulus,
                                    pka_DataCnt_t operandSize,
                                    pka_Data_t * const result )
@@ -713,8 +713,8 @@ pka_RequestState_t Pka_Set_ModMul( const pka_Data_t * const a,
     const pka_RequestState_t   sizeState = Pka_Check_OperandSize( operandSize, (pka_Bits_t)PKA_MAX_RSA_OPERAND_BITS );
 
     if( ( PKA_REQUEST_OK == readyState ) &&
-        ( PKA_NULL_PTR   != a          ) &&
-        ( PKA_NULL_PTR   != b          ) &&
+        ( PKA_NULL_PTR   != operandA   ) &&
+        ( PKA_NULL_PTR   != operandB   ) &&
         ( PKA_NULL_PTR   != modulus    ) &&
         ( PKA_NULL_PTR   != result     ) &&
         ( PKA_REQUEST_OK == sizeState  )    )
@@ -723,9 +723,9 @@ pka_RequestState_t Pka_Set_ModMul( const pka_Data_t * const a,
 
         pka_Runtime.ModuleState = PKA_STATE_BUSY;
         (void)Pka_Reg_Write_Length ( PKA_RAM_OFF_OPERAND_LEN    , Pka_Calc_Bits( operandSize ) );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MONTMUL_OPERAND_A, a      , operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MONTMUL_OPERAND_B, b      , operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MONTMUL_MODULUS   , modulus, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MONTMUL_OPERAND_A, operandA, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MONTMUL_OPERAND_B, operandB, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MONTMUL_MODULUS   , modulus , operandSize, wordCount );
 
         {
             const pka_RegRunResult_t runResult = Pka_Reg_Run( PKA_MODE_MONTGOMERY_MUL );
@@ -748,8 +748,8 @@ pka_RequestState_t Pka_Set_ModMul( const pka_Data_t * const a,
         retState               = PKA_REQUEST_ERROR;
     }
 #else
-    (void)a;
-    (void)b;
+    (void)operandA;
+    (void)operandB;
     (void)modulus;
     (void)operandSize;
     (void)result;
@@ -797,7 +797,7 @@ pka_RequestState_t Pka_Set_ModExp( const pka_Data_t * const base,
 
 
 /**
- * \brief Modular inversion: result = a^-1 mod modulus (RM, Table 375, MODE 0x08).
+ * \brief Modular inversion: result = operandA^-1 mod modulus (RM, Table 375, MODE 0x08).
  *
  * \note The hardware does not report a dedicated status code for "no inverse"
  *       (unlike the point check / ECDSA tables); \ref PKA_RESULT_NO_INVERSE is
@@ -807,7 +807,7 @@ pka_RequestState_t Pka_Set_ModExp( const pka_Data_t * const base,
  *       40.4.7); the caller is responsible for validating the result if that
  *       case is possible with its modulus.
  */
-pka_RequestState_t Pka_Set_ModInv( const pka_Data_t * const a,
+pka_RequestState_t Pka_Set_ModInv( const pka_Data_t * const operandA,
                                    const pka_Data_t * const modulus,
                                    pka_DataCnt_t operandSize,
                                    pka_Data_t * const result )
@@ -819,7 +819,7 @@ pka_RequestState_t Pka_Set_ModInv( const pka_Data_t * const a,
     const pka_RequestState_t   sizeState = Pka_Check_OperandSize( operandSize, (pka_Bits_t)PKA_MAX_RSA_OPERAND_BITS );
 
     if( ( PKA_REQUEST_OK == readyState ) &&
-        ( PKA_NULL_PTR   != a          ) &&
+        ( PKA_NULL_PTR   != operandA   ) &&
         ( PKA_NULL_PTR   != modulus    ) &&
         ( PKA_NULL_PTR   != result     ) &&
         ( PKA_REQUEST_OK == sizeState  )    )
@@ -828,8 +828,8 @@ pka_RequestState_t Pka_Set_ModInv( const pka_Data_t * const a,
 
         pka_Runtime.ModuleState = PKA_STATE_BUSY;
         (void)Pka_Reg_Write_Length ( PKA_RAM_OFF_OPERAND_LEN , Pka_Calc_Bits( operandSize ) );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODINV_OPERAND_A, a      , operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODINV_MODULUS   , modulus, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODINV_OPERAND_A, operandA, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODINV_MODULUS   , modulus , operandSize, wordCount );
 
         {
             const pka_RegRunResult_t runResult = Pka_Reg_Run( PKA_MODE_MOD_INV );
@@ -852,7 +852,7 @@ pka_RequestState_t Pka_Set_ModInv( const pka_Data_t * const a,
         retState               = PKA_REQUEST_ERROR;
     }
 #else
-    (void)a;
+    (void)operandA;
     (void)modulus;
     (void)operandSize;
     (void)result;
@@ -863,17 +863,17 @@ pka_RequestState_t Pka_Set_ModInv( const pka_Data_t * const a,
 
 
 /**
- * \brief Modular reduction: result = a mod modulus, 0 <= a < 2*modulus (RM, Table 376, MODE 0x0D).
+ * \brief Modular reduction: result = operandA mod modulus, 0 <= operandA < 2*modulus (RM, Table 376, MODE 0x0D).
  *
- * \param a           [in]:  Value to reduce, big-endian, \p aSize bytes
- * \param aSize       [in]:  Byte length of \p a (may be up to twice \p operandSize)
+ * \param operandA    [in]:  Value to reduce, big-endian, \p aSize bytes
+ * \param aSize       [in]:  Byte length of \p operandA (may be up to twice \p operandSize)
  * \param modulus     [in]:  Modulus, big-endian, \p operandSize bytes
  * \param operandSize [in]:  Byte length of \p modulus and \p result
  * \param result      [out]: Result, big-endian, \p operandSize bytes
  * \return \ref PKA_REQUEST_OK, or \ref PKA_REQUEST_ERROR for an invalid parameter, a busy or
  *         not initialized module, a hardware error or a device without the PKA peripheral.
  */
-pka_RequestState_t Pka_Set_ModReduce( const pka_Data_t * const a,
+pka_RequestState_t Pka_Set_ModReduce( const pka_Data_t * const operandA,
                                       pka_DataCnt_t aSize,
                                       const pka_Data_t * const modulus,
                                       pka_DataCnt_t operandSize,
@@ -886,7 +886,7 @@ pka_RequestState_t Pka_Set_ModReduce( const pka_Data_t * const a,
     const pka_RequestState_t   sizeState = Pka_Check_OperandSize( operandSize, (pka_Bits_t)PKA_MAX_RSA_OPERAND_BITS );
 
     if( ( PKA_REQUEST_OK == readyState ) &&
-        ( PKA_NULL_PTR   != a          ) &&
+        ( PKA_NULL_PTR   != operandA   ) &&
         ( PKA_NULL_PTR   != modulus    ) &&
         ( PKA_NULL_PTR   != result     ) &&
         ( 0u             <  aSize      ) &&
@@ -898,8 +898,8 @@ pka_RequestState_t Pka_Set_ModReduce( const pka_Data_t * const a,
         pka_Runtime.ModuleState = PKA_STATE_BUSY;
         (void)Pka_Reg_Write_Length ( PKA_RAM_OFF_EXPONENT_LEN, Pka_Calc_Bits( aSize ) );
         (void)Pka_Reg_Write_Length ( PKA_RAM_OFF_OPERAND_LEN , Pka_Calc_Bits( operandSize ) );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODRED_OPERAND_A, a      , aSize      , aWordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODRED_MODULUS   , modulus, operandSize, nWordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODRED_OPERAND_A, operandA, aSize      , aWordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_MODRED_MODULUS   , modulus , operandSize, nWordCount );
 
         {
             const pka_RegRunResult_t runResult = Pka_Reg_Run( PKA_MODE_MOD_REDUCE );
@@ -922,7 +922,7 @@ pka_RequestState_t Pka_Set_ModReduce( const pka_Data_t * const a,
         retState               = PKA_REQUEST_ERROR;
     }
 #else
-    (void)a;
+    (void)operandA;
     (void)aSize;
     (void)modulus;
     (void)operandSize;
@@ -944,8 +944,8 @@ pka_RequestState_t Pka_Set_ModReduce( const pka_Data_t * const a,
  *       in \p result[0] (\ref pka_Compare_t), the remaining bytes are not changed.
  */
 pka_RequestState_t Pka_Set_Arithmetic( pka_Arithmetic_t operation,
-                                       const pka_Data_t * const a,
-                                       const pka_Data_t * const b,
+                                       const pka_Data_t * const operandA,
+                                       const pka_Data_t * const operandB,
                                        pka_DataCnt_t operandSize,
                                        pka_Data_t * const result )
 {
@@ -956,8 +956,8 @@ pka_RequestState_t Pka_Set_Arithmetic( pka_Arithmetic_t operation,
     const pka_RequestState_t   sizeState = Pka_Check_OperandSize( operandSize, (pka_Bits_t)PKA_MAX_RSA_OPERAND_BITS );
 
     if( ( PKA_REQUEST_OK        == readyState ) &&
-        ( PKA_NULL_PTR          != a          ) &&
-        ( PKA_NULL_PTR          != b          ) &&
+        ( PKA_NULL_PTR          != operandA   ) &&
+        ( PKA_NULL_PTR          != operandB   ) &&
         ( PKA_NULL_PTR          != result     ) &&
         ( PKA_ARITHMETIC_CNT    >  operation  ) &&
         ( PKA_ARITHMETIC_UNUSED != operation  ) &&
@@ -987,8 +987,8 @@ pka_RequestState_t Pka_Set_Arithmetic( pka_Arithmetic_t operation,
 
         pka_Runtime.ModuleState = PKA_STATE_BUSY;
         (void)Pka_Reg_Write_Length ( PKA_RAM_OFF_OPERAND_LEN , Pka_Calc_Bits( operandSize ) );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_ARITH_OPERAND_A, a, operandSize, wordCount );
-        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_ARITH_OPERAND_B, b, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_ARITH_OPERAND_A, operandA, operandSize, wordCount );
+        (void)Pka_Reg_Write_Operand( PKA_RAM_OFF_ARITH_OPERAND_B, operandB, operandSize, wordCount );
 
         {
             const pka_RegRunResult_t runResult = Pka_Reg_Run( modeCode );
@@ -1034,8 +1034,8 @@ pka_RequestState_t Pka_Set_Arithmetic( pka_Arithmetic_t operation,
     }
 #else
     (void)operation;
-    (void)a;
-    (void)b;
+    (void)operandA;
+    (void)operandB;
     (void)operandSize;
     (void)result;
 #endif /* PKA */

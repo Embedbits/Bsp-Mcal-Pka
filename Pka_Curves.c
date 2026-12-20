@@ -135,7 +135,7 @@ static const pka_Data_t pka_P384BaseX[]        = { PKA_P384_BASE_X_BYTES };
 static const pka_Data_t pka_P384BaseY[]        = { PKA_P384_BASE_Y_BYTES };
 static const pka_Data_t pka_P384Order[]        = { PKA_P384_ORDER_BYTES };
 
-const pka_Curve_t PKA_CURVE_NIST_P256 =
+static const pka_Curve_t pka_CurveNistP256 =
 {
     .Modulus   = pka_P256Modulus,
     .A         = pka_P256CoefficientA,
@@ -147,7 +147,7 @@ const pka_Curve_t PKA_CURVE_NIST_P256 =
     .SizeBytes = (pka_DataCnt_t)( sizeof( pka_P256Modulus ) / sizeof( pka_Data_t ) )
 };
 
-const pka_Curve_t PKA_CURVE_NIST_P384 =
+static const pka_Curve_t pka_CurveNistP384 =
 {
     .Modulus   = pka_P384Modulus,
     .A         = pka_P384CoefficientA,
@@ -160,5 +160,26 @@ const pka_Curve_t PKA_CURVE_NIST_P384 =
 };
 
 /* ========================= EXPORTED FUNCTIONS ============================= */
+
+/**
+ * \brief Returns the parameters of the NIST FIPS 186-4 curve P-256 (\ref PKA_CURVE_NIST_P256)
+ *
+ * \return Pointer to the constant curve parameters
+ */
+const pka_Curve_t * Pka_Get_CurveNistP256( void )
+{
+    return ( &pka_CurveNistP256 );
+}
+
+
+/**
+ * \brief Returns the parameters of the NIST FIPS 186-4 curve P-384 (\ref PKA_CURVE_NIST_P384)
+ *
+ * \return Pointer to the constant curve parameters
+ */
+const pka_Curve_t * Pka_Get_CurveNistP384( void )
+{
+    return ( &pka_CurveNistP384 );
+}
 
 /* ========================= LOCAL FUNCTIONS ================================ */
